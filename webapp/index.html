@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Webapp</title>
+</head>
+<body>
+    <h1>Hello from Webapp!</h1>
+    <button id="fetch-button">Fetch API Data</button>
+    <p id="api-response"></p>
+    <script>
+        document.getElementById('fetch-button').addEventListener('click', async () => {
+            const response = await fetch('/api');
+            const data = await response.json();
+            document.getElementById('api-response').innerText = data.message;
+        });
+    </script>
+</body>
+</html>
